@@ -81,7 +81,7 @@ describe('IndividualsUploadDialog workflow picker', () => {
     const store = makeStore({
       reducers: { individual: (state = { workflows: WORKFLOWS }) => state },
     });
-    renderWithProviders(<IndividualsUploadDialog />, { store });
+    renderWithProviders(<MenuList><IndividualsUploadDialog /></MenuList>, { store });
 
     await userEvent.click(screen.getByText('individual.upload.buttonLabel'));
     const picker = screen.getByRole('combobox', { name: 'workflow' });
@@ -99,7 +99,7 @@ describe('IndividualsUploadDialog workflow picker', () => {
     const store = makeStore({
       reducers: { individual: (state = { workflows: WORKFLOWS }) => state },
     });
-    renderWithProviders(<IndividualsUploadDialog />, { store });
+    renderWithProviders(<MenuList><IndividualsUploadDialog /></MenuList>, { store });
 
     await userEvent.click(screen.getByText('individual.upload.buttonLabel'));
 
@@ -113,7 +113,7 @@ describe('IndividualsUploadDialog workflow picker', () => {
     const store = makeStore({
       reducers: { individual: (state = { workflows: WORKFLOWS }) => state },
     });
-    renderWithProviders(<IndividualsUploadDialog />, { store });
+    renderWithProviders(<MenuList><IndividualsUploadDialog /></MenuList>, { store });
 
     await userEvent.click(screen.getByText('individual.upload.buttonLabel'));
     await userEvent.upload(

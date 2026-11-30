@@ -1,5 +1,7 @@
 /* eslint-disable import/no-extraneous-dependencies -- Vitest runs from the frontend assembly */
 import React from 'react';
+// MUI 9: a MenuItem must be rendered inside a menu, as in the page.
+import { MenuList } from '@mui/material';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithProviders, makeStore, screen } from '@openimis/fe-core/testing';
 
@@ -22,7 +24,8 @@ vi.mock('react-redux', async (importOriginal) => {
 });
 
 // The fe-core barrel cannot be loaded on its own from a test.
-vi.mock('@openimis/fe-core', () => ({
+vi.mock('@openimis/fe-core', async () => ({
+  injectIntl: (await import('@openimis/fe-core/testing')).injectIntl,
   useModulesManager: () => ({ getRef: (key) => key }),
   formatMessage: (intl, module, id) => id,
   coreAlert: () => ({ type: 'CORE_ALERT' }),
@@ -43,7 +46,7 @@ describe('GroupMenu', () => {
     const store = makeStore({
       reducers: { individual: (state = { workflows: WORKFLOWS }) => state },
     });
-    renderWithProviders(<GroupMenu />, { store });
+    renderWithProviders(<MenuList><GroupMenu /></MenuList>, { store });
 
     expect(screen.getByText('individual.enrollment.buttonLabel')).toBeInTheDocument();
     expect(connected.props.workflows).toBe(WORKFLOWS);
