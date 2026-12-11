@@ -21,7 +21,7 @@ const messages = {
 
 const ERRORS = { 'row 2': 'missing first name' };
 
-const renderList = (props = {}) => renderWithProviders(<CollapsableErrorList {...props} />, { messages });
+const renderList = ({ errors } = {}) => renderWithProviders(<CollapsableErrorList errors={errors} />, { messages });
 
 const header = () => screen.getByText('Errors').closest('li');
 
