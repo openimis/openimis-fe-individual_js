@@ -2,13 +2,13 @@ import React from 'react';
 import {
   MenuItem,
 } from '@mui/material';
-import { injectIntl } from 'react-intl';
 import {
   useModulesManager,
   formatMessage,
   coreAlert,
   withHistory,
   historyPush,
+  injectIntl,
 } from '@openimis/fe-core';
 import { useTheme, styled } from '@mui/material/styles';
 import { connect } from 'react-redux';
@@ -42,8 +42,7 @@ function GroupMenu({
 
 const mapStateToProps = (state) => ({
   rights: !!state.core && !!state.core.user && !!state.core.user.i_user ? state.core.user.i_user.rights : [],
-  confirmed: state.core.confirmed,
-  workflows: state.socialProtection.workflows,
+  workflows: state.individual.workflows,
 });
 
 const mapDispatchToProps = (dispatch) => bindActionCreators({

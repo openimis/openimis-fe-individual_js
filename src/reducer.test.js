@@ -253,13 +253,13 @@ describe('individual reducer', () => {
   });
 
   describe('upload history', () => {
-    it('decodes the row id and parses the nested upload error', () => {
+    it('decodes the row id and parses the nested upload error and progress', () => {
       const state = respond(initial(), ACTION_TYPE.GET_INDIVIDUAL_UPLOAD_HISTORY, {
         individualDataUploadHistory: relayPage([
           {
             id: id('UploadHistoryType', 'upload-1'),
             workflow: 'import',
-            dataUpload: { sourceName: 'rows.csv', error: '{"row 2":"missing field"}' },
+            dataUpload: { sourceName: 'rows.csv', error: '{"row 2":"missing field"}', progress: '{"processed":2}' },
           },
         ]),
       });
@@ -268,7 +268,7 @@ describe('individual reducer', () => {
         {
           id: 'upload-1',
           workflow: 'import',
-          dataUpload: { sourceName: 'rows.csv', error: { 'row 2': 'missing field' } },
+          dataUpload: { sourceName: 'rows.csv', error: { 'row 2': 'missing field' }, progress: { processed: 2 } },
         },
       ]);
     });

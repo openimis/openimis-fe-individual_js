@@ -1,12 +1,11 @@
 import React from 'react';
-import { Tab } from '@mui/material';
-import { formatMessage, PublishedComponent } from '@openimis/fe-core';
+import { formatMessage, PublishedComponent, Tab } from '@openimis/fe-core';
 import { GROUP_CHANGELOG_TAB_VALUE } from '../constants';
 
 function GroupChangelogTabLabel({
   intl, onChange, tabStyle, isSelected, group,
 }) {
-  if (!group) return null;
+  if (!group?.id) return null;
   return (
     <Tab
       onChange={onChange}
@@ -21,10 +20,10 @@ function GroupChangelogTabLabel({
 function GroupChangelogTabPanel({
   value, group,
 }) {
-  if (!group) return null;
+  if (!group?.id) return null;
   return (
     <PublishedComponent
-      pubRef="policyHolder.TabPanel"
+      pubRef="core.TabPanel"
       module="individual"
       index={GROUP_CHANGELOG_TAB_VALUE}
       value={value}

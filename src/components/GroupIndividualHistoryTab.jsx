@@ -1,11 +1,11 @@
 import React from 'react';
-import { Tab } from '@mui/material';
-import { formatMessage, PublishedComponent } from '@openimis/fe-core';
+import { formatMessage, PublishedComponent, Tab } from '@openimis/fe-core';
 import { GROUP_INDIVIDUAL_HISTORY_TAB_VALUE } from '../constants';
 
 function GroupIndividualHistoryTabLabel({
-  intl, onChange, tabStyle, isSelected,
+  intl, onChange, tabStyle, isSelected, individual,
 }) {
+  if (!individual?.id) return null;
   return (
     <Tab
       onChange={onChange}
@@ -20,9 +20,10 @@ function GroupIndividualHistoryTabLabel({
 function GroupIndividualHistoryTabPanel({
   value, rights, individual,
 }) {
+  if (!individual?.id) return null;
   return (
     <PublishedComponent
-      pubRef="policyHolder.TabPanel"
+      pubRef="core.TabPanel"
       module="individual"
       index={GROUP_INDIVIDUAL_HISTORY_TAB_VALUE}
       value={value}

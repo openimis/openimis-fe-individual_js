@@ -1,11 +1,11 @@
 import React from 'react';
-import { injectIntl } from 'react-intl';
 import {
   formatDateFromISO,
   formatMessageWithValues,
   Searcher,
   withHistory,
   withModulesManager,
+  injectIntl,
 } from '@openimis/fe-core';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
@@ -86,20 +86,11 @@ function IndividualHistorySearcher({
     return filters;
   };
 
-  const individualHistoryFilter = (props) => (
-    <IndividualHistoryFilter
-      intl={props.intl}
-      classes={props.classes}
-      filters={props.filters}
-      onChangeFilters={props.onChangeFilters}
-    />
-  );
-
   return (
     <div>
       <Searcher
         module="individual"
-        FilterPane={individualHistoryFilter}
+        FilterPane={IndividualHistoryFilter}
         fetch={fetch}
         items={individualHistory}
         itemsPageInfo={individualHistoryPageInfo}

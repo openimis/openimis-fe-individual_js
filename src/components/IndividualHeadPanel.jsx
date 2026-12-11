@@ -7,8 +7,8 @@ import {
   formatMessage,
   FormattedMessage,
   PublishedComponent,
+  injectIntl,
 } from '@openimis/fe-core';
-import { injectIntl } from 'react-intl';
 import { useTheme, styled } from '@mui/material/styles';
 import { RIGHT_INDIVIDUAL_UPDATE } from '../constants';
 import AdditionalFieldsDialog from './dialogs/AdditionalFieldsDialog';
@@ -78,6 +78,14 @@ class IndividualHeadPanel extends FormPanel {
                 </Typography>
               </Grid>
             </Grid>
+          </Grid>
+          {/* Nothing is shown without a pending task, nor without the tasks module. */}
+          <Grid sx={{ alignSelf: 'center', marginLeft: 1 }}>
+            <PublishedComponent
+              pubRef="tasksManagement.PendingTaskCount"
+              entityType="individual.individual"
+              entityId={edited?.id}
+            />
           </Grid>
         </StyledGrid>
         <Divider />

@@ -1,15 +1,14 @@
 import React from 'react';
-import { Tab } from '@mui/material';
 import {
   formatMessage, PublishedComponent,
-  useModulesManager,
+  useModulesManager, Tab,
 } from '@openimis/fe-core';
 import { INDIVIDUAL_LABEL, INDIVIDUAL_TASK_TAB_VALUE, TASK_CONTRIBUTION_KEY } from '../constants';
 
 function IndividalTaskTabLabel({
   intl, onChange, tabStyle, isSelected, individual,
 }) {
-  if (!individual) return null;
+  if (!individual?.id) return null;
   return (
     <Tab
       onChange={onChange}
@@ -24,8 +23,8 @@ function IndividalTaskTabLabel({
 function IndividalTaskTabPanel({
   value, individual, rights, classes,
 }) {
-  if (!individual) return null;
   const modulesManager = useModulesManager();
+  if (!individual?.id) return null;
   const contributions = modulesManager.getContribs(TASK_CONTRIBUTION_KEY);
   if (contributions === undefined) {
     return null;
@@ -36,7 +35,7 @@ function IndividalTaskTabPanel({
   }
   return (
     <PublishedComponent
-      pubRef="policyHolder.TabPanel"
+      pubRef="core.TabPanel"
       module="individual"
       index={INDIVIDUAL_TASK_TAB_VALUE}
       value={value}

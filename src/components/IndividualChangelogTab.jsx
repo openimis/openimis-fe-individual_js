@@ -1,12 +1,11 @@
 import React from 'react';
-import { Tab } from '@mui/material';
-import { formatMessage, PublishedComponent } from '@openimis/fe-core';
+import { formatMessage, PublishedComponent, Tab } from '@openimis/fe-core';
 import { INDIVIDUAL_CHANGELOG_TAB_VALUE } from '../constants';
 
 function IndividalChangelogTabLabel({
   intl, onChange, tabStyle, isSelected, individual,
 }) {
-  if (!individual) return null;
+  if (!individual?.id) return null;
   return (
     <Tab
       onChange={onChange}
@@ -21,10 +20,10 @@ function IndividalChangelogTabLabel({
 function IndividalChangelogTabPanel({
   value, individual,
 }) {
-  if (!individual) return null;
+  if (!individual?.id) return null;
   return (
     <PublishedComponent
-      pubRef="policyHolder.TabPanel"
+      pubRef="core.TabPanel"
       module="individual"
       index={INDIVIDUAL_CHANGELOG_TAB_VALUE}
       value={value}

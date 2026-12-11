@@ -6,8 +6,8 @@ import {
   TextInput,
   FormattedMessage,
   PublishedComponent,
+  injectIntl,
 } from '@openimis/fe-core';
-import { injectIntl } from 'react-intl';
 import { useTheme, styled } from '@mui/material/styles';
 import { EMPTY_STRING, RIGHT_GROUP_UPDATE } from '../constants';
 
@@ -63,6 +63,14 @@ class GroupHeadPanel extends FormPanel {
                 </Typography>
               </Grid>
             </Grid>
+          </Grid>
+          {/* Nothing is shown without a pending task, nor without the tasks module. */}
+          <Grid sx={{ alignSelf: 'center', marginLeft: 1 }}>
+            <PublishedComponent
+              pubRef="tasksManagement.PendingTaskCount"
+              entityType="individual.group"
+              entityId={edited?.id}
+            />
           </Grid>
         </StyledGrid>
         <Divider />

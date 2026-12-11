@@ -1,6 +1,5 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { injectIntl } from 'react-intl';
 import {
   decodeId,
   useModulesManager,
@@ -8,6 +7,7 @@ import {
   Searcher,
   withHistory,
   withModulesManager,
+  injectIntl,
 } from '@openimis/fe-core';
 import { DEFAULT_PAGE_SIZE, EMPTY_STRING, ROWS_PER_PAGE_OPTIONS } from '../constants';
 import GroupIndividualHistoryFilter from './GroupIndividualHistoryFilter';
@@ -73,20 +73,11 @@ function GroupIndividualHistorySearcher({
     return filters;
   };
 
-  const groupIndividualHistoryFilter = (props) => (
-    <GroupIndividualHistoryFilter
-      intl={props.intl}
-      classes={props.classes}
-      filters={props.filters}
-      onChangeFilters={props.onChangeFilters}
-    />
-  );
-
   return (
     <div>
       <Searcher
         module="individual"
-        FilterPane={groupIndividualHistoryFilter}
+        FilterPane={GroupIndividualHistoryFilter}
         fetch={fetch}
         items={groupIndividualHistory}
         itemsPageInfo={groupIndividualHistoryPageInfo}

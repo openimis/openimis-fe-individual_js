@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   Input, Grid, MenuItem, Typography, Select, Button, Dialog, DialogActions, DialogContent, DialogTitle,
 } from '@mui/material';
-import { injectIntl } from 'react-intl';
 import { useTheme, styled } from '@mui/material/styles';
 import {
   apiHeaders,
@@ -13,13 +12,14 @@ import {
   FormattedMessage,
   withHistory,
   historyPush,
+  injectIntl,
 } from '@openimis/fe-core';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import WorkflowsPicker from '../../pickers/WorkflowsPicker';
 import { fetchWorkflows } from '../../actions';
 import IndividualsHistoryUploadDialog from './IndividualsHistoryUploadDialog';
-import { EMPTY_STRING, INDIVIDUAL_MODULE_NAME, PYTHON_DEFAULT_IMPORT_WORKFLOW } from '../../constants';
+import { EMPTY_STRING, GROUPING_IMPORT_WORKFLOWS, INDIVIDUAL_MODULE_NAME } from '../../constants';
 import downloadTemplate from '../../util/export';
 
 // Styled component replacing withStyles/styles object
@@ -144,8 +144,8 @@ function IndividualsUploadDialog({
 
       if (response.ok) {
         coreAlert(
-          formatMessage(intl, 'socialProtection', 'benefitPlan.benefitPlanBeneficiaries.upload.success.title'),
-          formatMessage(intl, 'socialProtection', 'benefitPlan.benefitPlanBeneficiaries.upload.success.message'),
+          formatMessage(intl, 'individual', 'individual.upload.alert.success.title'),
+          formatMessage(intl, 'individual', 'individual.upload.alert.success.message'),
         );
         handleClose();
         return;
@@ -186,11 +186,13 @@ function IndividualsUploadDialog({
       <Dialog
         open={isOpen}
         onClose={handleClose}
-        PaperProps={{
-          style: {
-            width: 600,
-            maxWidth: 1000,
-          },
+        slotProps={{
+          paper: {
+            style: {
+              width: 600,
+              maxWidth: 1000,
+            },
+          }
         }}
       >
         <form noValidate>
@@ -224,17 +226,22 @@ function IndividualsUploadDialog({
                   <Grid>
                     <WorkflowsPicker
                       module={INDIVIDUAL_MODULE_NAME}
-                      label="workflowPicker"
+                      label="upload.workflowPicker"
                       onChange={(value) => handleFieldChange('workflows', 'workflow', value)}
-                      value={() => getFieldValue()}
+                      // The stored option value ({ name, group }), which the picker matches against.
+                      value={forms?.workflows?.workflow ?? null}
                       workflows={workflows}
                       required
                     />
                   </Grid>
                 </Grid>
-                {getFieldValue() === PYTHON_DEFAULT_IMPORT_WORKFLOW ? (
-                  <Grid container direction="row" alignItems="center">
-                    <Grid container spacing={4} direction="row" alignItems="center">
+                {GROUPING_IMPORT_WORKFLOWS.includes(getFieldValue()) ? (
+                  <Grid container direction="row" sx={{
+                    alignItems: "center"
+                  }}>
+                    <Grid container spacing={4} direction="row" sx={{
+                      alignItems: "center"
+                    }}>
                       <Grid>
                         <Typography>
                           <FormattedMessage module={INDIVIDUAL_MODULE_NAME} id="createGroupFromColumns" />
@@ -324,8 +331,7 @@ function IndividualsUploadDialog({
 
 const mapStateToProps = (state) => ({
   rights: !!state.core && !!state.core.user && !!state.core.user.i_user ? state.core.user.i_user.rights : [],
-  confirmed: state.core.confirmed,
-  workflows: state.socialProtection.workflows,
+  workflows: state.individual.workflows,
 });
 
 const mapDispatchToProps = (dispatch) => bindActionCreators({
